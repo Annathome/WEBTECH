@@ -1,0 +1,23 @@
+# Ignore node modules or server dependencies
+node_modules/
+.env
+
+# Ignore Visual Studio Code settings
+.vscode/
+*.code-workspace
+
+# Ignore build/output folders
+dist/
+build/
+out/
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore json-server data if you use it
+db.json
+
+# Ignore logs and temporary files
+*.log
+*.tmpd
