@@ -1,0 +1,93 @@
+{
+  "lifestyle": [
+    {
+      "id": "lifestyle1",
+      "name": "Nike Shox R4",
+      "category": "Lifestyle",
+      "color": "1 Colour",
+      "price": 8595,
+      "image": "images/lifestyle1.png",
+      "label": "Just In",
+      "link": "lifestyle1.html"
+    },
+    {
+      "id": "lifestyle2",
+      "name": "Nike Cortez Leather SE",
+      "category": "Lifestyle",
+      "color": "1 Colour",
+      "price": 6995,
+      "image": "images/lifestyle2.png",
+      "link": "lifestyle2.html"
+    },
+    {
+      "id": "lifestyle3",
+      "name": "Nike Dunk Low Retro Limited",
+      "category": "Lifestyle",
+      "color": "1 Colour",
+      "price": 7595,
+      "image": "images/lifestyle3.png",
+      "label": "Promo Exclusion",
+      "link": "lifestyle3.html"
+    }
+  ],
+
+  "jordan": [
+    {
+      "id": "jordan1",
+      "name": "Air Jordan 1 Low SE",
+      "category": "Jordan",
+      "color": "1 Colour",
+      "price": 7295,
+      "image": "images/Aj1.png",
+      "link": "jordan1.html"
+    },
+    {
+      "id": "jordan2",
+      "name": "Air Jordan 1 Retro Low",
+      "category": "Jordan",
+      "color": "1 Colour",
+      "price": 8595,
+      "image": "images/Aj2.png",
+      "link": "jordan2.html"
+    },
+    {
+      "id": "jordan3",
+      "name": "Luka 4 PF 'Hčerka'",
+      "category": "Jordan",
+      "color": "1 Colour",
+      "price": 7595,
+      "image": "images/Aj3.png",
+      "link": "jordan3.html"
+    }
+  ],
+
+  "running": [
+    {
+      "id": "running1",
+      "name": "Nike Zoom Fly 6",
+      "category": "Running",
+      "color": "1 Colour",
+      "price": 9395,
+      "image": "images/running1.png",
+      "link": "running1.html"
+    },
+    {
+      "id": "running2",
+      "name": "Nike Streakfly 2",
+      "category": "Running",
+      "color": "1 Colour",
+      "price": 10295,
+      "image": "images/running2.png",
+      "link": "running2.html"
+    },
+    {
+      "id": "running3",
+      "name": "Nike Alphafly 3",
+      "category": "Running",
+      "color": "1 Colour",
+      "price": 14495,
+      "image": "images/running3.png",
+      "link": "running3.html"
+    }
+  ]
+}

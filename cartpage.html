@@ -13,9 +13,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+<header class="header">
+     <h2 class="header-left" style="font-weight: 500;">NIKE</h2>
 
- <header class="header">
-   <h2 style="font-weight: 500;">NIKE</h2>
   <div class="header-center">
     <nav class="desktop-nav">
       <a href="index.html">HOME</a>
@@ -43,7 +43,6 @@
   </div>
 </header>
 
-
 <div id="flyoverMenu" class="flyover-menu">
   <div class="flyover-content">
 
@@ -52,13 +51,11 @@
     <a href="index.html">HOME</a>
     <a href="productpage.html">PRODUCT</a>
     <a href="about.html">ABOUT</a>
-    <a href="contact.html">CONTACT</a>
-    
+    <a href="contact.html">CONTACT</a>   
   </div>
 </div>
-
-
   <div class="container my-4">
+    <a href="productpage.html" class="btn btn-outline-primary" style="max-width: 200px;text-align: end; "> Back to Products</a>
     <div class="welcome-section">
       <h2>🛒 Your Shopping Cart</h2>
     </div>
@@ -66,12 +63,12 @@
     
     <div id="cartItems" class="mb-4"></div>
 
-    <div class="total-section text-end">
-      <h4>Total: ₱<span id="cartTotal"></span></h4>
-      <a href="productpage.html" class="btn btn-outline-primary mt-2">Back to Products</a>
-      <button id="checkoutBtn" class="btn btn-success mt-2">Proceed to Checkout</button>
-      <button id="clearCartBtn" class="btn btn-danger mt-2">Clear Cart</button>
+    <div class="total-section d-flex flex-column align-items-center">
+       <h4>Total: ₱<span id="cartTotal"></span></h4>
+         <button id="checkoutBtn" class="btn btn-success" style="max-width: 300px; width: 100%; margin-top: 20px;"> Proceed to Checkout</button>
+         <button id="clearCartBtn" class="btn btn-danger" style="max-width: 300px; width: 100%; margin-top: 10px;">Clear Cart</button>
     </div>
+
   </div>
   <footer class="footer bg-dark text-white pt-5 pb-3 mt-5">
   <div class="container">
@@ -82,7 +79,7 @@
         <ul class="list-unstyled">
           <li><a href="index.html" class="text-decoration-none text-white-50 d-block mb-2">Home</a></li>
           <li><a href="productpage.html" class="text-decoration-none text-white-50 d-block mb-2">Product</a></li>
-          <li><a href="#" class="text-decoration-none text-white-50 d-block mb-2">About</a></li>
+          <li><a href="about.html" class="text-decoration-none text-white-50 d-block mb-2">About</a></li>
           <li><a href="contact.html" class="text-decoration-none text-white-50 d-block">Contact</a></li>
         </ul>
       </div>

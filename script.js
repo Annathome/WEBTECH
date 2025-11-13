@@ -1,47 +1,48 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // -------------------------
-  // Animated Shoe Images
-  // -------------------------
-  const shoeImages = document.querySelectorAll(".animated-image");
-  let activeImg = null;
-  const riseDuration = 6000;
+  const animatedImages = document.querySelectorAll('.animated-image');
 
-  function showShoeByImage(img) {
-    if (!img) return;
-    shoeImages.forEach(other => {
-      if (other !== img) {
-        other.style.opacity = 0;
-        other.style.display = "none";
-      }
-    });
-    img.style.display = "block";
-    img.style.opacity = 1;
-    img.style.transform = "translateX(-50%) translateY(50%) rotate(-25deg)";
-    img.style.animation = `rise ${riseDuration}ms ease-in-out forwards`;
-    activeImg = img;
-  }
+function animateImages() {
+  const scrollPos = window.scrollY;
+  const isMobile = window.innerWidth <= 576; // mobile breakpoint
 
-  if (shoeImages[0]) showShoeByImage(shoeImages[0]);
+  animatedImages.forEach(img => {
+    const startPos = -30;
+    let endPos = 100;
 
-  // -------------------------
-  // Scroll Opacity for Hero / Second Section
-  // -------------------------
+    if (isMobile) endPos = 35; 
+
+    const scrollRange = 600;
+    let newY = startPos + (scrollPos / scrollRange) * (endPos - startPos);
+
+    newY = Math.max(startPos, Math.min(endPos, newY));
+
+    img.style.transform = `translate(-50%, ${-newY}%) rotate(-25deg)`; 
+
+    let newOpacity = 1 - Math.abs(newY - 30) / 70;
+    newOpacity = Math.max(0, Math.min(1, newOpacity));
+    img.style.opacity = newOpacity;
+  });
+
+  requestAnimationFrame(animateImages);
+}
+
+animateImages();
+
+
   window.addEventListener("scroll", () => {
     const hero = document.getElementById("heroSection");
     const second = document.getElementById("secondSection");
     const scrollPos = window.scrollY;
+
     if (hero && second) {
       hero.style.opacity = Math.max(1 - scrollPos / 400, 0);
       second.style.opacity = Math.min(scrollPos / 400, 1);
     }
   });
 
-  // -------------------------
-  // Hamburger / Flyover Menu
-  // -------------------------
   const hamburger = document.getElementById('hamburger');
   const flyoverMenu = document.getElementById('flyoverMenu');
-  const flyoverClose = document.getElementById('flyoverClose'); 
+  const flyoverClose = document.getElementById('flyoverClose');
 
   if (hamburger && flyoverMenu) {
     hamburger.addEventListener('click', () => {
@@ -71,84 +72,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // -------------------------
-  // Search Input
-  // -------------------------
-  const searchWrapper = document.getElementById("searchWrapper");
-  const searchIcon = searchWrapper?.querySelector(".bi-search");
-  const searchInput = document.getElementById("searchInput");
-
-  if (searchIcon && searchInput) {
-    searchIcon.addEventListener("click", e => {
-      e.stopPropagation();
-      searchInput.style.display = searchInput.style.display === "none" ? "inline-block" : "none";
-      if (searchInput.style.display === "inline-block") searchInput.focus();
-    });
-
-    searchInput.addEventListener("input", function() {
-      const query = this.value.toLowerCase();
-      document.querySelectorAll(".product-card").forEach(card => {
-        const title = card.querySelector("h4")?.textContent.toLowerCase() || '';
-        card.style.display = title.includes(query) ? 'block' : 'none';
-      });
-    });
-
-    document.addEventListener("click", e => {
-      if (!searchWrapper.contains(e.target)) searchInput.style.display = "none";
-    });
-  }
-
-  // -------------------------
-  // Cart Count
-  // -------------------------
   const cartCount = document.getElementById("cartCount");
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
   if (cartCount) {
     cartCount.textContent = cart.length;
     cartCount.style.display = cart.length > 0 ? 'inline-block' : 'none';
   }
 
-const favoriteHearts = document.querySelectorAll(".heart-icon");
-const favCountEl = document.getElementById("favCount");
-const topFavIcon = document.getElementById("favIcon");
+  const favoriteHearts = document.querySelectorAll(".heart-icon");
+  const favCountEl = document.getElementById("favCount");
+  const topFavIcon = document.getElementById("favIcon");
 
-// Load favorites from localStorage or start empty
-let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
-function updateFavoriteCount() {
-  if (favCountEl) {
-    favCountEl.textContent = favorites.length;
-    favCountEl.style.display = favorites.length > 0 ? 'inline-block' : 'none';
+  function updateFavoriteCount() {
+    if (favCountEl) {
+      favCountEl.textContent = favorites.length;
+      favCountEl.style.display = favorites.length > 0 ? 'inline-block' : 'none';
+    }
+    if (topFavIcon) topFavIcon.classList.toggle("animate-fav");
   }
-  if (topFavIcon) topFavIcon.classList.toggle("animate-fav");
-}
 
-// Initialize heart icons based on favorites
-favoriteHearts.forEach(heart => {
-  const productCard = heart.closest(".product-card");
-  const productId = productCard?.querySelector("h4")?.textContent || '';
-
-  // Set heart as favorited if already in favorites
-  if (favorites.includes(productId)) heart.classList.add('favorited');
-
-  heart.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (!productId) return;
+  favoriteHearts.forEach(heart => {
+    const productCard = heart.closest(".product-card");
+    const productId = productCard?.querySelector("h4")?.textContent || '';
 
     if (favorites.includes(productId)) {
-      favorites = favorites.filter(fav => fav !== productId);
-      heart.classList.remove('favorited');
-    } else {
-      favorites.push(productId);
       heart.classList.add('favorited');
     }
 
-    // Save updated favorites to localStorage
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-    updateFavoriteCount();
-  });
-});
+    heart.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!productId) return;
 
-// Initial count update
-updateFavoriteCount();
+      if (favorites.includes(productId)) {
+        favorites = favorites.filter(fav => fav !== productId);
+        heart.classList.remove('favorited');
+      } else {
+        favorites.push(productId);
+        heart.classList.add('favorited');
+      }
+
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+      updateFavoriteCount();
+    });
+  });
+
+  updateFavoriteCount();
+
 });

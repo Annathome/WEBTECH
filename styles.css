@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -25,7 +24,9 @@ body {
   flex-wrap: wrap;
 }
 
-.header-left, .header-center, .header-right {
+.header-left,
+.header-center,
+.header-right {
   display: flex;
   align-items: center;
 }
@@ -62,9 +63,11 @@ body {
 .heart-icon.favorited {
   color: red;
 }
+
 .animate-fav {
   animation: pulse 0.3s ease;
 }
+
 @keyframes pulse {
   0% { transform: scale(1); }
   50% { transform: scale(1.3); }
@@ -105,37 +108,22 @@ body {
 .animated-image {
   position: absolute;
   left: 50%;
-  transform: translateX(-70%) rotate(-25deg) translateY(50%);
+  transform: translateX(-70%) rotate(-25deg);
   width: 40vw;
   max-width: 600px;
   opacity: 0;
-  animation: rise 6s ease forwards;
+  animation: rise 6s ease infinite forwards;
   z-index: 10;
   transition: all 0.6s ease;
 }
 
-.image1 { animation-delay: 0s; }
-.image2 { animation-delay: 5s; }
-.image3 { animation-delay: 10s; }
-.image4 { animation-delay: 15s; }
-.image5 { animation-delay: 20s; }
-.image6 { animation-delay: 25s; }
-.image7 { animation-delay: 30s; }
-.image8 { animation-delay: 35s; }
-.image9 { animation-delay: 40s; }
-.image10 { animation-delay: 45s; }
-.image11 { animation-delay: 50s; }
-.image12 { animation-delay: 55s; }
-.image13 { animation-delay: 60s; }
-.image14 { animation-delay: 65s; }
-.image15 { animation-delay: 70s; }
-.image16 { animation-delay: 75s; }
-.image17 { animation-delay: 80s; }
-.image18 { animation-delay: 85s; }
+.image1 {
+  animation-delay: 0s;
+}
 
 @keyframes rise {
   0% { bottom: -30%; opacity: 0; }
-  20%, 30% { bottom: 50%; opacity: 1; }
+  10%, 25% { bottom: 30%; opacity: 1; }
   100% { bottom: 100%; opacity: 0; }
 }
 
@@ -226,7 +214,7 @@ footer a:hover {
 
 .flyover-menu .flyover-content a {
   color: white;
-  font-size: 1.0rem;
+  font-size: 0.9rem;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s;
@@ -254,9 +242,11 @@ footer a:hover {
 .hamburger:hover {
   transform: scale(1.1);
 }
+
 @media (max-width: 576px) {
   .header-center nav.desktop-nav { display: none; }
   .hamburger { display: block; }
+
   .selcontainer {
     width: 60px;
     padding: 6px;
@@ -264,7 +254,9 @@ footer a:hover {
     flex-direction: row;
     justify-content: space-around;
   }
+
   .circle { width: 30px; height: 30px; }
+
   .desc {
     width: 60vw;
     font-size: 0.85rem;
@@ -276,22 +268,55 @@ footer a:hover {
 }
 
 @media (max-width: 400px) {
-  .animated-image { width: 75vw; max-width: 220px; transform: translateX(-50%) rotate(-20deg) translateY(50%); }
-  .desc { bottom: 70px; width: 65vw; font-size: 0.8rem; }
-  .selcontainer { width: 60px; padding: 6px; margin: 4% auto 0 auto; }
+  .animated-image {
+    width: 250px;
+    max-width: 300px;
+    animation: rise 6s ease infinite forwards;
+    z-index: 10;
+    transition: all 0.6s ease;
+    transform: translateX(-50%) rotate(-25deg);
+  }
+
+  .desc {
+    bottom: 70px;
+    width: 65vw;
+    font-size: 0.8rem;
+  }
+
+  .selcontainer {
+    width: 60px;
+    padding: 6px;
+    margin: 4% auto 0 auto;
+  }
 }
 
 @media (max-width: 320px) {
-  .animated-image { width: 80vw; max-width: 200px; }
-  .header-center nav a { font-size: 10px; margin: 0 3px; }
-  #searchInput { width: 90px; font-size: 12px; }
-  .icon-group a i { font-size: 1rem; }
+  .animated-image {
+    width: 200px;
+    max-width: 250px;
+    animation: rise 6s ease infinite forwards;
+    z-index: 10;
+    transition: all 0.6s ease;
+    transform: translateX(-40%) rotate(-20deg);
+  }
+
+  .header-center nav a {
+    font-size: 10px;
+    margin: 0 3px;
+  }
+
+  #searchInput {
+    width: 90px;
+    font-size: 12px;
+  }
+
+  .icon-group a i {
+    font-size: 1rem;
+  }
 }
 
 @media (min-width: 577px) and (max-width: 1024px) {
-  .header {
-    padding: 12px 8%;
-  }
+  .header { padding: 12px 8%; }
 
   .header-center nav a {
     margin: 0 15px;
@@ -310,22 +335,18 @@ footer a:hover {
   .animated-image {
     width: 45vw;
     max-width: 500px;
+    animation: rise 6s ease infinite forwards;
+    z-index: 10;
+    transition: all 0.6s ease;
     transform: translateX(-60%) rotate(-25deg) translateY(50%);
   }
 
-  .second-section .card-img-top {
-    max-height: 200px;
-  }
-
-  .second-section .card-body {
-    padding: 12px;
-  }
+  .second-section .card-img-top { max-height: 200px; }
+  .second-section .card-body { padding: 12px; }
 }
 
 @media (min-width: 1025px) and (max-width: 1440px) {
-  .header {
-    padding: 12px 10%;
-  }
+  .header { padding: 12px 10%; }
 
   .header-center nav a {
     margin: 0 18px;
@@ -344,15 +365,12 @@ footer a:hover {
   .animated-image {
     width: 38vw;
     max-width: 550px;
+    animation: rise 6s ease infinite forwards;
+    z-index: 10;
+    transition: all 0.6s ease;
     transform: translateX(-65%) rotate(-25deg) translateY(50%);
   }
 
-  .second-section .card-img-top {
-    max-height: 220px;
-  }
-
-  .second-section .card-body {
-    padding: 15px;
-  }
+  .second-section .card-img-top { max-height: 220px; }
+  .second-section .card-body { padding: 15px; }
 }
-

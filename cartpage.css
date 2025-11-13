@@ -54,6 +54,40 @@ body {
   text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
 }
 
+#searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+#searchWrapper i {
+  font-size: 1.6rem;
+  z-index: 2;
+}
+
+#searchInput {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  opacity: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: width 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+}
+
+#searchWrapper:hover #searchInput,
+#searchWrapper:focus-within #searchInput {
+  width: 180px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .icon-group {
   display: flex;
   align-items: center;
@@ -131,19 +165,6 @@ h2 {
   font-size: 14px;
 }
 
-.btn-remove {
-  font-size: 13px;
-  padding: 6px 10px;
-  border: none;
-  background-color: #dc3545;
-  color: #fff;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-
-.btn-remove:hover {
-  background-color: #b02a37;
-}
 
 .total-section {
   margin-top: 22px;
@@ -185,6 +206,12 @@ h2 {
 
 #clearCartBtn:hover {
   background-color: #b02a37;
+}
+.btn:hover{
+ color: white;
+ border: #4000ff;
+ background-color: #4000ff;
+ transition: 0.3 ease;
 }
 
 footer {
@@ -234,7 +261,7 @@ footer a:hover {
 
 .flyover-menu .flyover-content a {
   color: white;
-  font-size: 1.0rem;
+  font-size: 0.9rem;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s;
@@ -305,12 +332,12 @@ footer a:hover {
   }
 
   #searchInput {
-    width: 140px;
+    width: 100px;
     font-size: 14px;
   }
 
   .icon-group a i {
-    font-size: 1.4rem;
+    font-size: 1.1rem;
   }
 
   .container {
