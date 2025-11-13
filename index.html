@@ -6,48 +6,62 @@
   <title>NIKE</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="styles.css" rel="stylesheet" />
 </head>
 
 <body>
-  <!-- 🔹 Sticky Header -->
-  <header class="header">
-    <img src="images/Nike-Logo.png" class="logo" alt="Nike Logo" />
-    <nav>
-      <div class="nav"></div>
+
+<header class="header">
+  <div class="header-left">
+    <div id="searchWrapper">
+      <i class="bi bi-search nav-icon text-black me-2"></i>
+      <input type="text" id="searchInput" placeholder="Search products...">
+    </div>
+  </div>
+
+  <div class="header-center">
+    <nav class="desktop-nav">
       <a href="index.html">HOME</a>
       <a href="productpage.html">PRODUCT</a>
       <a href="about.html">ABOUT</a>
       <a href="contact.html">CONTACT</a>
+    </nav>
+  </div>
 
-      <div class="icon-group d-flex align-items-center" style="font-size: 1.5rem; position: relative; gap: 10px;">
-
-  
-      <div id="searchWrapper" style="position: relative; cursor: pointer; text-shadow: 1px 1px 2px black; ">
-        <i class="bi bi-search nav-icon text-black me-3" style="font-size: 1.5rem; pointer-events:auto;"></i>
-        <input type="text" id="searchInput" placeholder="Search products...">
-      </div>
-
-    
+  <div class="header-right">
+    <div class="icon-group">
       <a href="Fav.html" id="favIconLink" class="position-relative me-3">
-        <i class="bi bi-heart" id="favIcon" style="font-size: 1.5rem;"></i>
+        <i class="bi bi-heart" id="favIcon"></i>
         <span id="favCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
       </a>
 
       <a href="cartpage.html" id="cartLink" class="position-relative me-3">
-        <i class="bi bi-cart nav-icon text-black" style="font-size: 1.5rem;"></i>
+        <i class="bi bi-cart nav-icon text-black"></i>
         <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
       </a>
 
+       <i class="bi bi-list hamburger" id="hamburger"></i>
 
     </div>
-      
-    </nav>
-  </header>
+  </div>
+</header>
 
-  
+
+<div id="flyoverMenu" class="flyover-menu">
+  <div class="flyover-content">
+
+     <span id="flyoverClose" class="close-menu">&times;</span>
+
+    <a href="index.html">HOME</a>
+    <a href="productpage.html">PRODUCT</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    
+  </div>
+</div>
+
+
   <section id="heroSection" class="scroll-section position-relative">
     <video autoplay muted loop class="background-video">
       <source src="Video/ok.mp4" type="video/mp4">
@@ -55,8 +69,6 @@
     </video>
 
     <div class="hero-content text-center text-white">
-      
-
       <div class="image-container">
         <img src="images/img1.png" class="animated-image image1 img-fluid" />
         <img src="images/img2.png" class="animated-image image2 img-fluid" />
@@ -77,20 +89,6 @@
         <img src="images/img5.png" class="animated-image image17 img-fluid" />
         <img src="images/img6.png" class="animated-image image18 img-fluid" />
 
-
-        <p id="description" class="desc text-white fw-semibold"></p>
-
-        <div class="selcontainer">
-          <h2 class="selek">Color Selection:</h2>
-          <div class="circle red" data-img="images/img1.png" data-desc="Red & White Classic - Bold and timeless, this red-and-white pair brings that iconic Chicago vibe — perfect for making a confident statement."></div>
-          <div class="circle blue" data-img="images/img2.png" data-desc="Deep Blue Precision - Clean and cool, the navy blue and white combo gives off a sleek, athletic feel that pairs perfectly with casual fits."></div>
-          <div class="circle green" data-img="images/img3.png" data-desc="Royal Orange Edge - Bright and energetic, this blue-and-orange colorway adds a pop of attitude and flair to your step."></div>
-          <div class="circle black" data-img="images/img4.png" data-desc="Pink Energy - Vibrant and playful, the pink-and-orange design stands out with a confident, expressive personality."></div>
-          <div class="circle yellow" data-img="images/img5.png" data-desc="Ice White Calm - Crisp and minimal, this light blue-and-white pair offers a fresh, chill look with smooth, effortless style."></div>
-          <div class="circle white" data-img="images/img6.png" data-desc="Green Pulse - Sporty and clean, the green-and-white mix gives a balanced, refreshing touch that's both bold and classic."></div>
-        </div>
-
-         <button class="btnshop" onclick="window.location.href='productpage.html'">BUY NOW</button>
 
       </div>
     </div>
@@ -118,109 +116,103 @@
     </div>
   </section>
 
-  
   <section id="secondSection" class="second-section py-5">
-  <div class="container">
-    <h1 class="fw-bold text-center mb-4 text-dark">Explore Our Collection</h1>
-    <p class="text-center text-secondary mb-5">
-      Shop the latest designs combining comfort, innovation, and performance. Elevate your everyday look.
-    </p>
+    <div class="container">
+      <h1 class="fw-bold text-center mb-4 text-dark">Explore Our Collection</h1>
+      <p class="text-center text-secondary mb-5">
+        Shop the latest designs combining comfort, innovation, and performance. Elevate your everyday look.
+      </p>
 
-    <div class="row g-4 justify-content-center align-items-stretch">
+      <div class="row g-4 justify-content-center align-items-stretch">
+        <div class="col-6 col-md-4 col-lg-3 product-card">
+          <div class="card shadow border-1 h-100">
+            <img src="images/running1.png" class="card-img-top" alt="Running Shoes">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+              <h5 class="card-title fw-semibold">Running Shoes</h5>
+              <p class="card-text text-secondary text-truncate" style="max-height: 3rem; overflow: hidden;">
+                Minimal. Light. Everyday comfort.
+              </p>
+              <button class="btn btn-dark btn-sm" onclick="window.location.href='productpage.html'">View More</button>
+            </div>
+          </div>
+        </div>
 
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="card shadow border-1 h-100">
-          <img src="images/running1.png" class="card-img-top" alt="Running Shoes">
-          <div class="card-body text-center d-flex flex-column justify-content-between">
-            <h5 class="card-title fw-semibold">Running Shoes</h5>
-            <p class="card-text text-secondary text-truncate" style="max-height: 3rem; overflow: hidden;">
-              Minimal. Light. Everyday comfort.
+        <div class="col-6 col-md-4 col-lg-3 product-card">
+          <div class="card shadow border-1 h-100">
+            <img src="images/Aj1.png" class="card-img-top" alt="Jordan">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+              <h5 class="card-title fw-semibold">Jordan</h5>
+              <p class="card-text text-secondary text-truncate" style="max-height: 3rem; overflow: hidden;">
+                Bold lines. Strong style. Unmatched comfort.
+              </p>
+              <button class="btn btn-dark btn-sm" onclick="window.location.href='productpage.html'">View More</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 product-card">
+          <div class="card shadow border-1 h-100">
+            <img src="images/lifestyle1.png" class="card-img-top" alt="Lifestyle Shoes">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+              <h5 class="card-title fw-semibold">Lifestyle Shoes</h5>
+              <p class="card-text text-secondary text-truncate" style="max-height: 3rem; overflow: hidden;">
+                Designed for movement and precision.
+              </p>
+              <button class="btn btn-dark btn-sm" onclick="window.location.href='productpage.html'">View More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-dark text-white pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-4">
+          <h5 class="fw-bold mb-3 text-uppercase">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-decoration-none text-white-50 d-block mb-2">Home</a></li>
+            <li><a href="productpage.html" class="text-decoration-none text-white-50 d-block mb-2">Product</a></li>
+            <li><a href="#" class="text-decoration-none text-white-50 d-block mb-2">About</a></li>
+            <li><a href="contact.html" class="text-decoration-none text-white-50 d-block">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="fw-bold mb-3 text-uppercase">Follow Us</h5>
+          <a href="https://www.facebook.com/nike" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
+            <img src="images/facebook.png" alt="facebook" class="icon me-2" style="width: 25px; height: 25px;">
+            <span>Nike</span>
+          </a>
+
+          <a href="https://www.instagram.com/nike/" id="instagram-link" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
+            <img src="images/instragram.png" alt="instagram" class="icon me-2" style="width: 25px; height: 25px;">
+            <span>@nike</span>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h5 class="fw-bold mb-3 text-uppercase">Location</h5>
+          <div class="d-flex align-items-start">
+            <img src="images/location.png" alt="location" style="width: 25px; height: 25px;"> 
+            <p class="mb-0 small text-white-50">
+              One Bowerman Drive,<br>
+              Beaverton, Oregon,<br>
+              97005
             </p>
-            <button class="btn btn-dark btn-sm" onclick="window.location.href='productpage.html'">View More</button>
           </div>
         </div>
       </div>
 
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="card shadow border-1 h-100">
-          <img src="images/Aj1.png" class="card-img-top" alt="Jordan">
-          <div class="card-body text-center d-flex flex-column justify-content-between">
-            <h5 class="card-title fw-semibold">Jordan</h5>
-            <p class="card-text text-secondary text-truncate" style="max-height: 3rem; overflow: hidden;">
-              Bold lines. Strong style. Unmatched comfort.
-            </p>
-            <button class="btn btn-dark btn-sm" onclick="window.location.href='productpage.html'">View More</button>
-          </div>
-        </div>
-      </div>
+      <hr class="border-secondary my-4">
 
-      <div class="col-6 col-md-4 col-lg-3">
-        <div class="card shadow border-1 h-100">
-          <img src="images/lifestyle1.png" class="card-img-top" alt="Lifestyle Shoes">
-          <div class="card-body text-center d-flex flex-column justify-content-between">
-            <h5 class="card-title fw-semibold">Lifestyle Shoes</h5>
-            <p class="card-text text-secondary text-truncate" style="max-height: 3rem; overflow: hidden;">
-              Designed for movement and precision.
-            </p>
-            <button class="btn btn-dark btn-sm" onclick="window.location.href='productpage.html'">View More</button>
-          </div>
-        </div>
+      <div class="text-center text-white-50 small">
+        © 2025 Nike. All Rights Reserved.
       </div>
-
     </div>
-  </div>
-</section>
+  </footer>
 
-<footer class="footer bg-dark text-white pt-5 pb-3 mt-5">
-  <div class="container">
-    <div class="row gy-4">
-
-      <div class="col-12 col-md-4">
-        <h5 class="fw-bold mb-3 text-uppercase">Quick Links</h5>
-        <ul class="list-unstyled">
-          <li><a href="index.html" class="text-decoration-none text-white-50 d-block mb-2">Home</a></li>
-          <li><a href="productpage.html" class="text-decoration-none text-white-50 d-block mb-2">Product</a></li>
-          <li><a href="#" class="text-decoration-none text-white-50 d-block mb-2">About</a></li>
-          <li><a href="contact.html" class="text-decoration-none text-white-50 d-block">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="col-12 col-md-4">
-        <h5 class="fw-bold mb-3 text-uppercase">Follow Us</h5>
-        <a href="https://www.facebook.com/nike" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
-          <img src="images/facebook.png" alt="facebook" class="icon me-2" style="width: 25px; height: 25px;">
-          <span>Nike</span>
-        </a>
-
-        <a href="https://www.instagram.com/nike/" id="instagram-link" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
-          <img src="images/instragram.png" alt="instagram" class="icon me-2" style="width: 25px; height: 25px;">
-          <span>@nike</span>
-        </a>
-      </div>
-
-      <div class="col-12 col-md-4">
-        <h5 class="fw-bold mb-3 text-uppercase">Location</h5>
-        <div class="d-flex align-items-start" >
-          <img src="images/location.png" alt="location me-2" style="width: 25px; height: 25px;"> 
-          <p class="mb-0 small text-white-50">
-            One Bowerman Drive,<br>
-            Beaverton, Oregon,<br>
-            97005
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-    <hr class="border-secondary my-4">
-
-    <div class="text-center text-white-50 small">
-      © 2025 Nike. All Rights Reserved.
-    </div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-  
+  <script src="script.js"></script>
 </body>
 </html>

@@ -14,39 +14,55 @@
 </head>
 <body>
 
-  <header class="header">
-    <img src="images/Nike-Logo.png" class="logo" alt="Nike Logo" />
-    <nav>
-      <div class="nav"></div>
+ <header class="header">
+  <div class="header-left">
+    <div id="searchWrapper">
+      <i class="bi bi-search nav-icon text-black me-2"></i>
+      <input type="text" id="searchInput" placeholder="Search products...">
+    </div>
+  </div>
+
+  <div class="header-center">
+    <nav class="desktop-nav">
       <a href="index.html">HOME</a>
       <a href="productpage.html">PRODUCT</a>
       <a href="about.html">ABOUT</a>
       <a href="contact.html">CONTACT</a>
+    </nav>
+  </div>
 
-      <div class="icon-group d-flex align-items-center" style="font-size: 1.5rem; position: relative; gap: 10px;">
-
-  
-      <div id="searchWrapper" style="position: relative; cursor: pointer; text-shadow: 1px 1px 2px black; ">
-        <i class="bi bi-search nav-icon text-black me-3" style="font-size: 1.5rem; pointer-events:auto;"></i>
-        <input type="text" id="searchInput" placeholder="Search products...">
-      </div>
-
-    
+  <div class="header-right">
+    <div class="icon-group">
       <a href="Fav.html" id="favIconLink" class="position-relative me-3">
-        <i class="bi bi-heart" id="favIcon" style="font-size: 1.5rem;"></i>
+        <i class="bi bi-heart" id="favIcon"></i>
         <span id="favCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
       </a>
 
       <a href="cartpage.html" id="cartLink" class="position-relative me-3">
-        <i class="bi bi-cart nav-icon text-black" style="font-size: 1.5rem;"></i>
+        <i class="bi bi-cart nav-icon text-black"></i>
         <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
       </a>
 
+       <i class="bi bi-list hamburger" id="hamburger"></i>
 
     </div>
-      
-    </nav>
-  </header>
+  </div>
+</header>
+
+
+<div id="flyoverMenu" class="flyover-menu">
+  <div class="flyover-content">
+
+     <span id="flyoverClose" class="close-menu">&times;</span>
+
+    <a href="index.html">HOME</a>
+    <a href="productpage.html">PRODUCT</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    
+  </div>
+</div>
+
 
   <div class="container my-4">
     <div class="welcome-section">
