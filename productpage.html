@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NIKE</title>
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIKE</title>
 
-  <!-- Bootstrap & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <link href="productstyle.css" rel="stylesheet">
-</head>
-<body>
-<header class="header">
-  <div class="header-left">
-    <div id="searchWrapper">
-      <i class="bi bi-search nav-icon text-black me-2"></i>
-      <input type="text" id="searchInput" placeholder="Search products...">
-    </div>
-  </div>
+    <link href="productstyle.css" rel="stylesheet">
+
+  </head>
+  <body>
+
+  <header class="header">
+     <h2 class="header-left" style="font-weight: 500;">NIKE</h2>
 
   <div class="header-center">
     <nav class="desktop-nav">
@@ -42,6 +38,11 @@
         <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
       </a>
 
+      <a id="searchWrapper" class="position-relative me-3">
+        <i class="bi bi-search nav-icon text-black me-2"></i>
+        <input type="text" id="searchInput" placeholder="Search products...">
+      </a>
+
        <i class="bi bi-list hamburger" id="hamburger"></i>
 
     </div>
@@ -62,25 +63,28 @@
   </div>
 </div>
 
+<section class="Section">
+  
+  <div class="container mt-4">
+    <div class="row align-items-start">
 
-  <main class="container mt-4">
-    <div class="row">
-
-      <aside class="col-md-3 mb-4">
+      
+      <div class="col-md-3">
         <h3>Categories for shoes</h3>
         <ul class="list-group">
           <li class="list-group-item category-item" data-category="lifestyle">Lifestyle</li>
           <li class="list-group-item category-item" data-category="jordan">Jordan</li>
           <li class="list-group-item category-item" data-category="running">Running</li>
+        
         </ul>
-      </aside>
+      </div>
 
-      <section class="col-md-9">
-
+      <div class="col-md-9">
         <div id="lifestyle" class="product-grid category-group">
+
           <a href="lifestyle1.html" class="text-decoration-none">
             <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
+               <i class="bi bi-heart heart-icon"></i>
               <img src="images/lifestyle1.png" alt="Nike Shox R4">
               <h4>Nike Shox R4</h4>
               <p class="category">Lifestyle</p>
@@ -89,9 +93,10 @@
               <span class="label just-in">Just In</span>
             </div>
           </a>
+
           <a href="lifestyle2.html" class="text-decoration-none">
             <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
+               <i class="bi bi-heart heart-icon"></i>
               <img src="images/lifestyle2.png" alt="Nike Cortez Leather SE">
               <h4>Nike Cortez Leather SE</h4>
               <p class="category">Lifestyle</p>
@@ -99,9 +104,10 @@
               <p class="price">₱6,995</p>
             </div>
           </a>
+
           <a href="lifestyle3.html" class="text-decoration-none">
             <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
+               <i class="bi bi-heart heart-icon"></i>
               <img src="images/lifestyle3.png" alt="Nike Dunk Low Retro Limited">
               <h4>Nike Dunk Low Retro Limited</h4>
               <p class="category">Lifestyle</p>
@@ -110,83 +116,90 @@
               <span class="label promo">Promo Exclusion</span>
             </div>
           </a>
+
         </div>
 
-        <div id="jordan" class="product-grid category-group d-none">
-          <a href="jordan1.html" class="text-decoration-none">
-            <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
-              <img src="images/Aj1.png" alt="Air Jordan 1">
-              <h4>Air Jordan 1 Low SE</h4>
-              <p class="category">Jordan</p>
-              <p class="color">Color: 1 Colour</p>
-              <p class="price">₱7,295</p>
-            </div>
-          </a>
-          <a href="jordan2.html" class="text-decoration-none">
-            <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
-              <img src="images/Aj2.png" alt="Air Jordan 4 Retro">
-              <h4>Air Jordan 1 Retro Low</h4>
-              <p class="category">Jordan</p>
-              <p class="color">Color: 1 Colour</p>
-              <p class="price">₱8,595</p>
-            </div>
-          </a>
-          <a href="jordan3.html" class="text-decoration-none">
-            <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
-              <img src="images/Aj3.png" alt="Air Jordan XXXVIII">
-              <h4>Luka 4 PF 'Hčerka'</h4>
-              <p class="category">Jordan</p>
-              <p class="color">Color: 1 Colour</p>
-              <p class="price">₱7,595</p>
-            </div>
-          </a>
-        </div>
+    <div id="jordan" class="product-grid category-group" style="display:none;">
 
-        <div id="running" class="product-grid category-group d-none">
-          <a href="running1.html" class="text-decoration-none">
-            <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
-              <img src="images/running1.png" alt="Nike Zoom Fly 6">
-              <h4>Nike Zoom Fly 6</h4>
-              <p class="category">Running</p>
-              <p class="color">Color: 1 Colour</p>
-              <p class="price">₱9,395</p>
-            </div>
-          </a>
-          <a href="running2.html" class="text-decoration-none">
-            <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
-              <img src="images/running2.png" alt="Nike Streakfly 2">
-              <h4>Nike Streakfly 2</h4>
-              <p class="category">Running</p>
-              <p class="color">Color: 1 Colour</p>
-              <p class="price">₱10,295</p>
-            </div>
-          </a>
-          <a href="running3.html" class="text-decoration-none">
-            <div class="product-card">
-              <i class="bi bi-heart heart-icon"></i>
-              <img src="images/running3.png" alt="Nike Alphafly 3">
-              <h4>Nike Alphafly 3</h4>
-              <p class="category">Running</p>
-              <p class="color">Color: 1 Colour</p>
-              <p class="price">₱14,495</p>
-            </div>
-          </a>
-        </div>
+    <a href="jordan1.html" class="text-decoration-none">
+      <div class="product-card">
+         <i class="bi bi-heart heart-icon"></i>
+        <img src="images/Aj1.png" alt="Air Jordan 1">
+        <h4>Air Jordan 1 Low SE</h4>
+        <p class="category">Jordan</p>
+        <p class="color">Color: 1 Colour</p>
+        <p class="price">₱7,295</p>
+      </div>
+    </a>
 
-      </section>
-    </div>
-  </main>
+    <a href="jordan2.html" class="text-decoration-none">
+      <div class="product-card">
+        <i class="bi bi-heart heart-icon"></i>
+        <img src="images/Aj2.png" alt="Air Jordan 4 Retro">
+        <h4>Air Jordan 1 Retro Low</h4>
+        <p class="category">Jordan</p>
+        <p class="color">Color: 1 Colour</p>
+        <p class="price">₱8,595</p>
+      </div>
+    </a>
+
+    <a href="jordan3.html" class="text-decoration-none">
+      <div class="product-card">
+        <i class="bi bi-heart heart-icon"></i>
+        <img src="images/Aj3.png" alt="Air Jordan XXXVIII">
+        <h4>Luka 4 PF 'Hčerka'</h4>
+        <p class="category">Jordan</p>
+        <p class="color">Color: 1 Colour</p>
+        <p class="price">₱7,595</p>
+      </div>
+    </a>
+
+  </div>
+
+    <div id="running" class="product-grid category-group" style="display:none;">
+
+    <a href="running1.html" class="text-decoration-none">
+      <div class="product-card">
+        <i class="bi bi-heart heart-icon"></i>
+        <img src="images/running1.png" alt="running1">
+        <h4>Nike Zoom Fly 6</h4>
+        <p class="category">Running</p>
+        <p class="color">Color: 1 Colour</p>
+        <p class="price">₱9,395</p>
+      </div>
+    </a>
+
+    <a href="running2.html" class="text-decoration-none">
+      <div class="product-card">
+        <i class="bi bi-heart heart-icon"></i>
+        <img src="images/running2.png" alt="running2">
+        <h4>Nike Streakfly 2</h4>
+        <p class="category">Running</p>
+        <p class="color">Color: 1 Colour</p>
+        <p class="price">₱10,295</p>
+      </div>
+    </a>
+
+    <a href="running3.html" class="text-decoration-none">
+      <div class="product-card">
+        <i class="bi bi-heart heart-icon"></i>
+        <img src="images/running3.png" alt="running3">
+        <h4>Nike Alphafly 3</h4>
+        <p class="category">Running</p>
+        <p class="color">Color: 1 Colour</p>
+        <p class="price">₱14,495</p>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
 
   <footer class="footer bg-dark text-white pt-5 pb-3 mt-5">
     <div class="container">
       <div class="row gy-4">
-
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
           <h5 class="fw-bold mb-3 text-uppercase">Quick Links</h5>
           <ul class="list-unstyled">
             <li><a href="index.html" class="text-decoration-none text-white-50 d-block mb-2">Home</a></li>
@@ -196,22 +209,23 @@
           </ul>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
           <h5 class="fw-bold mb-3 text-uppercase">Follow Us</h5>
           <a href="https://www.facebook.com/nike" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
-            <img src="images/facebook.png" alt="facebook" class="icon me-2" width="25" height="25">
+            <img src="images/facebook.png" alt="facebook" class="icon me-2" style="width: 25px; height: 25px;">
             <span>Nike</span>
           </a>
-          <a href="https://www.instagram.com/nike/" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
-            <img src="images/instragram.png" alt="instagram" class="icon me-2" width="25" height="25">
+
+          <a href="https://www.instagram.com/nike/" id="instagram-link" class="d-flex align-items-center mb-3 text-decoration-none text-white-50">
+            <img src="images/instragram.png" alt="instagram" class="icon me-2" style="width: 25px; height: 25px;">
             <span>@nike</span>
           </a>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
           <h5 class="fw-bold mb-3 text-uppercase">Location</h5>
           <div class="d-flex align-items-start">
-            <img src="images/location.png" alt="location" class="icon me-2" width="25" height="25">
+            <img src="images/location.png" alt="location" style="width: 25px; height: 25px;"> 
             <p class="mb-0 small text-white-50">
               One Bowerman Drive,<br>
               Beaverton, Oregon,<br>
@@ -219,17 +233,156 @@
             </p>
           </div>
         </div>
-
       </div>
 
       <hr class="border-secondary my-4">
+
       <div class="text-center text-white-50 small">
         © 2025 Nike. All Rights Reserved.
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="product.js"></script>
-</body>
-</html>
+  <script>
+    const categoryItems = document.querySelectorAll('.category-item');
+    const categoryGroups = document.querySelectorAll('.category-group');
+
+    categoryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const selected = item.getAttribute('data-category');
+
+        categoryGroups.forEach(group => {
+          group.style.display = group.id === selected ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cartCount");
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cartCount) {
+      cartCount.textContent = cart.length;
+      cartCount.style.display = cart.length > 0 ? "inline-block" : "none";
+    }
+  });
+</script>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const flyoverMenu = document.getElementById('flyoverMenu');
+  const flyoverClose = document.getElementById('flyoverClose'); 
+
+  if (hamburger && flyoverMenu) {
+    hamburger.addEventListener('click', () => {
+      flyoverMenu.classList.add('open');
+      document.body.classList.add('no-scroll');
+    });
+
+    flyoverMenu.addEventListener('click', (e) => {
+      if (e.target === flyoverMenu) {
+        flyoverMenu.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+    });
+
+    if (flyoverClose) {
+      flyoverClose.addEventListener('click', () => {
+        flyoverMenu.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      });
+    }
+
+    flyoverMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        flyoverMenu.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      });
+    });
+  }
+
+  const searchWrapper = document.getElementById("searchWrapper");
+  const searchIcon = searchWrapper?.querySelector(".bi-search");
+  const searchInput = document.getElementById("searchInput");
+
+  if (searchIcon && searchInput) {
+    searchIcon.addEventListener("click", e => {
+      e.stopPropagation();
+      searchInput.style.display = searchInput.style.display === "none" ? "inline-block" : "none";
+      if (searchInput.style.display === "inline-block") searchInput.focus();
+    });
+
+    searchInput.addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      document.querySelectorAll(".product-card").forEach(card => {
+        const title = card.querySelector("h4")?.textContent.toLowerCase() || '';
+        card.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (!searchWrapper.contains(e.target)) searchInput.style.display = "none";
+    });
+  }
+
+  // -------------------------
+  // Cart Count
+  // -------------------------
+  const cartCount = document.getElementById("cartCount");
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  if (cartCount) {
+    cartCount.textContent = cart.length;
+    cartCount.style.display = cart.length > 0 ? 'inline-block' : 'none';
+  }
+
+const favoriteHearts = document.querySelectorAll(".heart-icon");
+const favCountEl = document.getElementById("favCount");
+const topFavIcon = document.getElementById("favIcon");
+
+// Load favorites from localStorage or start empty
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+function updateFavoriteCount() {
+  if (favCountEl) {
+    favCountEl.textContent = favorites.length;
+    favCountEl.style.display = favorites.length > 0 ? 'inline-block' : 'none';
+  }
+  if (topFavIcon) topFavIcon.classList.toggle("animate-fav");
+}
+
+// Initialize heart icons based on favorites
+favoriteHearts.forEach(heart => {
+  const productCard = heart.closest(".product-card");
+  const productId = productCard?.querySelector("h4")?.textContent || '';
+
+  // Set heart as favorited if already in favorites
+  if (favorites.includes(productId)) heart.classList.add('favorited');
+
+  heart.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!productId) return;
+
+    if (favorites.includes(productId)) {
+      favorites = favorites.filter(fav => fav !== productId);
+      heart.classList.remove('favorited');
+    } else {
+      favorites.push(productId);
+      heart.classList.add('favorited');
+    }
+
+    // Save updated favorites to localStorage
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+    updateFavoriteCount();
+  });
+});
+
+// Initial count update
+updateFavoriteCount();
+
+
+</script>
+
+  </body>
+  </html>

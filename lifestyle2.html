@@ -6,31 +6,32 @@
   <title>Nike Cortez Leather SE</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="productstyle.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-      background: white !important;
-      font-family: Arial, sans-serif;
-    }
-
     body {
+      font-family: "Arial", sans-serif;
+      background-color: #fff;
+      color: #212529;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
     }
 
     main {
-      flex-grow: 1;
-      padding: 2rem 1rem;
+      flex: 1;
+      padding: 40px 15px;
+    }
+
+    .product-title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .product-price {
+      color: #000;
+      font-size: 1.8rem;
+      font-weight: 600;
     }
 
     footer {
@@ -38,110 +39,89 @@
       color: white;
       text-align: center;
       padding: 1rem 0;
-      flex-shrink: 0;
     }
 
     .product-img {
       width: 100%;
-      max-width: 400px;
+      max-width: 500px;
       border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
     }
 
-    .btn-lg {
-      padding: 0.75rem 1.5rem;
-      font-size: 1.1rem;
+    .product-img:hover {
+      transform: scale(1.05);
     }
 
-    .back-link {
-      display: inline-block;
-      margin-top: 1rem;
-      font-size: 0.95rem;
-      color: #0d6efd;
-      transition: color 0.3s;
+    .btn-primary {
+      background-color: #0d6efd;
+      border: none;
     }
-    .back-link:hover {
-      color: #0056b3;
-      text-decoration: underline;
+    .btn-success {
+      background-color: #198754;
+      border: none;
     }
 
-    h2 {
-      font-size: 2rem;
-    }
-    h4 {
-      font-size: 1.5rem;
-    }
-
-    @media (max-width: 992px) {
-      main .row {
-        flex-direction: column-reverse;
-        text-align: center;
-      }
-      main .col-md-6, main .col-md-5 {
-        width: 100%;
-      }
-      .product-img {
-        max-width: 300px;
-        margin: 0 auto 1rem;
-      }
-      h2 {
-        font-size: 1.75rem;
-      }
-      h4 {
-        font-size: 1.3rem;
-      }
-      .btn-lg {
-        width: 100%;
-        margin-bottom: 0.5rem;
-      }
-    }
-
-    @media (max-width: 576px) {
-      h2 {
+    @media (max-width: 768px) {
+      .product-title {
         font-size: 1.5rem;
       }
-      h4 {
-        font-size: 1.2rem;
-      }
-      p {
-        font-size: 0.95rem;
-      }
-      .btn-lg {
-        font-size: 1rem;
-      }
-      main {
-        padding: 1rem;
+      .product-price {
+        font-size: 1.4rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="row g-5 align-items-center">
+  <header class="py-3 bg-light shadow-sm sticky-top">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="index.html" class="text-dark fw-bold fs-4 text-decoration-none">NIKE</a>
+      <a href="productpage.html" class="btn btn-outline-dark btn-sm">
+        <i class="bi bi-arrow-left"></i> Back to Products
+      </a>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row g-5 align-items-center justify-content-center">
+
       <div class="col-md-5 text-center">
-        <img src="images/running1.png" alt="Nike Cortez Leather SE" class="product-img img-fluid rounded shadow" />
+        <img
+          src="images/lifestyle2.png"
+          alt="Nike Cortez Leather SE"
+          class="product-img img-fluid"
+        />
       </div>
 
       <div class="col-md-6">
-        <h2 class="fw-bold mb-3">Nike Cortez Leather SE</h2>
+        <h2 class="product-title mb-3">Nike Cortez Leather SE</h2>
         <p class="text-muted mb-1">Category: Running</p>
-        <p class="text-muted mb-3">Color: 1 Colour</p>
-        <h4 class="text-dark fw-bold mb-4">₱9,395</h4>
+        <p class="text-muted">Color: 1 Colour</p>
+
+        <h3 class="product-price mb-4">₱9,395</h3>
+
         <p class="mb-4">
           Classic and iconic, the Nike Cortez Leather SE brings everyday comfort and timeless style.
         </p>
-        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start mb-3">
-          <button id="addToCartBtn" class="btn btn-primary btn-lg">Add to Cart</button>
-          <button id="buyNowBtn" class="btn btn-success btn-lg">Buy Now</button>
-        </div>
-        <div>
-          <a href="productpage.html" class="back-link">&larr; Back to Products</a>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button id="addToCartBtn" class="btn btn-primary btn-lg">
+            <i class="bi bi-cart-plus"></i> Add to Cart
+          </button>
+          <button id="buyNowBtn" class="btn btn-success btn-lg">
+            <i class="bi bi-bag-check"></i> Buy Now
+          </button>
         </div>
       </div>
     </div>
   </main>
 
+  <footer>
+    &copy; 2025 Nike. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="letproduct.js"></script>
 </body>
 </html>

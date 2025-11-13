@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -6,11 +5,13 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  background: url("images/background2.jpg") center/cover no-repeat;
-  overflow-x: hidden;
+  height: 100vh;
+  width: 100vw;
+  background-image: url("images/contact-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
-
 .header {
   display: flex;
   align-items: center;
@@ -37,11 +38,12 @@ body {
 
 .header-center nav a {
   margin: 0 20px;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   color: black;
   text-decoration: none;
   transition: all 0.3s ease;
+  gap: 50px;
 }
 
 .header-center nav a:hover {
@@ -50,7 +52,7 @@ body {
 }
 
 #searchWrapper {
-  position: relative;
+  position: absolute;
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -92,9 +94,7 @@ body {
 .icon-group a i {
   font-size: 1.6rem;
 }
-.heart-icon{
-  font-size: 30px;
-}
+
 .heart-icon.favorited {
   color: red;
 }
@@ -107,89 +107,182 @@ body {
   100% { transform: scale(1); }
 }
 
-.product-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 3%;
-  min-height: 600px;
+.Section{
+  margin-top: 5%;
 }
-
-.product-card {
-  width: 280px;
-  background-color: #ffffffec;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  position: relative;
-  transition: transform 0.3s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
-}
-
-.product-card img {
-  width: 100%;
-  border-radius: 8px;
-  margin-bottom: 15px;
-}
-
-.product-card h4 {
-  font-size: 15px;
-  margin-bottom: 8px;
-  font-weight: bolder;
-}
-
-.category, .color, .price {
-  font-size: 16px;
-  margin-bottom: 6px;
-  color: #555;
-}
-
-.label {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  padding: 4px 8px;
-  font-size: 12px;
-  border-radius: 4px;
-  color: #fff;
-}
-
-.label.just-in { background-color: #28a745; }
-.label.promo { background-color: #dc3545; }
 
 h3 {
+    text-align: left;
+    margin: 10px 0 20px 0px; 
+    font-size: 28px; 
+    font-weight: bold;
+    color: #202329;
+    white-space: nowrap; 
+}
+.product-card {
+  position: relative; 
+}
+
+.heart-icon {
+  position: absolute;
+  top: 10px;
   font-size: 30px;
-  font-weight: bold;
-  color: #202329;
-  margin-top: 10%;
+  color: #ccc; /* gray by default */
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.heart-icon:hover,
+.heart-icon.active {
+  color: red; /* highlight when clicked or hovered */
+}
+
+
+.list-group {
+    width: 10px;
+    margin-left: 0px;
+    list-style-type: none;
+    padding-left: 0;
 }
 
 .list-group-item {
-  cursor: pointer;
-  border-radius: 8px;
-  border: transparent;
-  font-size: 30px;
-  margin-top: 40px;
-  transition: 0.2s ease;
-  background-color: transparent;
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 500;
+    color: #010e12;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+    padding: 10px 15px;
+    background-color: rgba(247, 244, 244, 0); 
+    border-radius: 8px;
+    border: 1px solid transparent;
 }
 
 .list-group-item:hover {
-  color: rgb(48, 210, 255);
-  transform: translateX(5px);
-  text-decoration: underline;
+    color: rgb(83, 186, 238);
+    transform: translateX(5px);
 }
 
-/* === FOOTER === */
+.product-grid {
+    min-height: 500px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.category-group {
+    min-height: 500px;
+}
+
+.product-card {
+    width: 280px;
+    background-color: #ffffffec;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #111;
+}
+
+.category,
+.color,
+.price {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #555;
+}
+
+.label {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #002ba2;
+    color: #fff;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.label.just-in {
+    background-color: #28a745;
+}
+
+.label.promo {
+    background-color: #dc3545;
+}
+
+.container .row {
+    align-items: center;
+}
+
+.product-card img,
+.img-fluid {
+    
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+
+.category-group {
+    min-height: 600px; 
+    width: 100%;
+    transition: opacity 0.3s ease;
+}
+
+.category-group[style*="display:none"] {
+    display: none !important;
+    opacity: 0;
+}
+
+.category-group[style*="display:flex"] {
+    opacity: 1;
+}
+
+.product-card img[alt="Nike Dunk Low Retro Limited"] {
+    height: 275px;
+    object-fit: contain;
+}
+
+.product-card h4:has(+ .category) {
+    font-size: 19px;
+}
+
 footer {
   background-color: #000;
   color: white;
-  text-align: left;
   padding: 2rem 0;
   font-size: 14px;
+  width: 100vw;
+
 }
 
 footer a {
@@ -201,6 +294,7 @@ footer a {
 footer a:hover {
   color: lightgray;
 }
+
 
 .flyover-menu {
   position: fixed;
@@ -231,9 +325,9 @@ footer a:hover {
 
 .flyover-menu .flyover-content a {
   color: white;
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   transition: color 0.3s;
 }
 
@@ -259,21 +353,51 @@ footer a:hover {
 .hamburger:hover {
   transform: scale(1.1);
 }
-
 @media (max-width: 576px) {
-  .header-center nav.desktop-nav { display: none; }
-  .hamburger { display: block; }
-  .product-grid {
-    justify-content: center;
+  .header-center nav.desktop-nav {
+    display: none;
   }
-  .product-card {
+  
+  .hamburger {
+    display: block;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cart-item img {
+    width: 80px;
+    margin-bottom: 10px;
+  }
+
+  .total-section {
+    text-align: center;
+  }
+
+  .product-card{
+    align-items: center;
+    align-content: center;
+    margin-left: 10%;
+
+  }
+
+  .total-section button,
+  #checkoutBtn,
+  #clearCartBtn {
+    display: block;
+    margin: 20px 20px;
     width: 85%;
+    font-size: 15px;
+    padding: 10px;
   }
 }
 
 @media (min-width: 577px) and (max-width: 1024px) {
   .header {
-    padding: 12px 6%;
+    padding: 12px 8%;
   }
 
   .header-center nav a {
@@ -290,19 +414,41 @@ footer a:hover {
     font-size: 1.4rem;
   }
 
-  .product-grid {
-    justify-content: center;
-    gap: 25px;
+  .container {
+    max-width: 92%;
   }
 
-  .product-card {
-    width: 45%;
+  .cart-item img {
+    width: 90px;
+  }
+
+  .cart-item-info h5 {
+    font-size: 17px;
+  }
+
+  .cart-item-info p {
+    font-size: 13px;
+  }
+
+  .total-section {
+    padding-top: 15px;
+    text-align: center;
+  }
+
+  .total-section button,
+  #checkoutBtn,
+  #clearCartBtn {
+    display: inline-block;
+    margin: 10px 8px;
+    font-size: 15px;
+    padding: 10px 16px;
+    width: auto;
   }
 }
 
 @media (min-width: 1025px) and (max-width: 1440px) {
   .header {
-    padding: 12px 8%;
+    padding: 12px 10%;
   }
 
   .header-center nav a {
@@ -319,11 +465,79 @@ footer a:hover {
     font-size: 1.5rem;
   }
 
-  .product-grid {
-    justify-content: flex-start;
+  .container {
+    max-width: 1100px;
   }
 
-  .product-card {
-    width: 30%;
+  .cart-item {
+    padding: 18px;
+  }
+
+  .cart-item img {
+    width: 110px;
+  }
+
+  .cart-item-info h5 {
+    font-size: 18px;
+  }
+
+  .cart-item-info p {
+    font-size: 14px;
+  }
+
+  .total-section {
+    text-align: right;
+  }
+
+  .total-section h4 {
+    font-size: 22px;
+  }
+
+  #checkoutBtn,
+  #clearCartBtn {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
+
+@media (min-width: 1441px) {
+  .container {
+    max-width: 1300px;
+  }
+
+  .header {
+    padding: 12px 12%;
+  }
+
+  .header-center nav a {
+    margin: 0 20px;
+    font-size: 18px;
+  }
+
+  #searchInput {
+    width: 180px;
+    font-size: 16px;
+  }
+
+  .icon-group a i {
+    font-size: 1.6rem;
+  }
+
+  .cart-item img {
+    width: 120px;
+  }
+
+  .cart-item-info h5 {
+    font-size: 19px;
+  }
+
+  .cart-item-info p {
+    font-size: 15px;
+  }
+
+  #checkoutBtn,
+  #clearCartBtn {
+    font-size: 17px;
+    padding: 12px 24px;
   }
 }

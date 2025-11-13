@@ -108,45 +108,47 @@ document.addEventListener("DOMContentLoaded", () => {
     cartCount.style.display = cart.length > 0 ? 'inline-block' : 'none';
   }
 
-  // -------------------------
-  // Favorites (start empty)
-  // -------------------------
-  const favoriteHearts = document.querySelectorAll(".heart-icon");
-  const favCountEl = document.getElementById("favCount");
-  const topFavIcon = document.getElementById("favIcon");
+const favoriteHearts = document.querySelectorAll(".heart-icon");
+const favCountEl = document.getElementById("favCount");
+const topFavIcon = document.getElementById("favIcon");
 
-  // Always start with empty favorites
-  let favorites = [];
-  localStorage.setItem("favorites", JSON.stringify(favorites));
+// Load favorites from localStorage or start empty
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
-  function updateFavoriteCount() {
-    if (favCountEl) {
-      favCountEl.textContent = favorites.length;
-      favCountEl.style.display = favorites.length > 0 ? 'inline-block' : 'none';
-    }
-    if (topFavIcon) topFavIcon.classList.toggle("animate-fav");
+function updateFavoriteCount() {
+  if (favCountEl) {
+    favCountEl.textContent = favorites.length;
+    favCountEl.style.display = favorites.length > 0 ? 'inline-block' : 'none';
   }
+  if (topFavIcon) topFavIcon.classList.toggle("animate-fav");
+}
 
-  favoriteHearts.forEach(heart => {
-    const productCard = heart.closest(".product-card");
-    const productId = productCard?.querySelector("h4")?.textContent || '';
+// Initialize heart icons based on favorites
+favoriteHearts.forEach(heart => {
+  const productCard = heart.closest(".product-card");
+  const productId = productCard?.querySelector("h4")?.textContent || '';
 
-    heart.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!productId) return;
+  // Set heart as favorited if already in favorites
+  if (favorites.includes(productId)) heart.classList.add('favorited');
 
-      if (favorites.includes(productId)) {
-        favorites = favorites.filter(fav => fav !== productId);
-        heart.classList.remove('favorited');
-      } else {
-        favorites.push(productId);
-        heart.classList.add('favorited');
-      }
+  heart.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!productId) return;
 
-      localStorage.setItem('favorites', JSON.stringify(favorites));
-      updateFavoriteCount();
-    });
+    if (favorites.includes(productId)) {
+      favorites = favorites.filter(fav => fav !== productId);
+      heart.classList.remove('favorited');
+    } else {
+      favorites.push(productId);
+      heart.classList.add('favorited');
+    }
+
+    // Save updated favorites to localStorage
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+    updateFavoriteCount();
   });
+});
 
-  updateFavoriteCount();
+// Initial count update
+updateFavoriteCount();
 });

@@ -54,40 +54,6 @@ body {
   text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
 }
 
-#searchWrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-}
-
-#searchWrapper i {
-  font-size: 1.6rem;
-  z-index: 2;
-}
-
-#searchInput {
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  opacity: 0;
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: 1px solid #ccc;
-  font-size: 15px;
-  transition: width 0.4s ease, opacity 0.4s ease;
-  pointer-events: none;
-}
-
-#searchWrapper:hover #searchInput,
-#searchWrapper:focus-within #searchInput {
-  width: 180px;
-  opacity: 1;
-  pointer-events: auto;
-}
-
 .icon-group {
   display: flex;
   align-items: center;
@@ -268,9 +234,9 @@ footer a:hover {
 
 .flyover-menu .flyover-content a {
   color: white;
-  font-size: 1.2rem;
+  font-size: 1.0rem;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   transition: color 0.3s;
 }
 
