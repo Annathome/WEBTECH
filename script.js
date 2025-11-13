@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // -------------------------
+  // Animated Shoe Images
+  // -------------------------
   const shoeImages = document.querySelectorAll(".animated-image");
   let activeImg = null;
   const riseDuration = 6000;
@@ -20,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (shoeImages[0]) showShoeByImage(shoeImages[0]);
 
+  // -------------------------
+  // Scroll Opacity for Hero / Second Section
+  // -------------------------
   window.addEventListener("scroll", () => {
     const hero = document.getElementById("heroSection");
     const second = document.getElementById("secondSection");
@@ -30,15 +36,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
- const hamburger = document.getElementById('hamburger');
+  // -------------------------
+  // Hamburger / Flyover Menu
+  // -------------------------
+  const hamburger = document.getElementById('hamburger');
   const flyoverMenu = document.getElementById('flyoverMenu');
   const flyoverClose = document.getElementById('flyoverClose'); 
 
   if (hamburger && flyoverMenu) {
-
     hamburger.addEventListener('click', () => {
       flyoverMenu.classList.add('open');
-      document.body.classList.add('no-scroll'); // optional: prevent background scroll
+      document.body.classList.add('no-scroll');
     });
 
     flyoverMenu.addEventListener('click', (e) => {
@@ -63,6 +71,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // -------------------------
+  // Search Input
+  // -------------------------
   const searchWrapper = document.getElementById("searchWrapper");
   const searchIcon = searchWrapper?.querySelector(".bi-search");
   const searchInput = document.getElementById("searchInput");
@@ -87,6 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // -------------------------
+  // Cart Count
+  // -------------------------
   const cartCount = document.getElementById("cartCount");
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
   if (cartCount) {
@@ -94,10 +108,16 @@ document.addEventListener("DOMContentLoaded", () => {
     cartCount.style.display = cart.length > 0 ? 'inline-block' : 'none';
   }
 
+  // -------------------------
+  // Favorites (start empty)
+  // -------------------------
   const favoriteHearts = document.querySelectorAll(".heart-icon");
   const favCountEl = document.getElementById("favCount");
   const topFavIcon = document.getElementById("favIcon");
-  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  // Always start with empty favorites
+  let favorites = [];
+  localStorage.setItem("favorites", JSON.stringify(favorites));
 
   function updateFavoriteCount() {
     if (favCountEl) {
@@ -110,8 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
   favoriteHearts.forEach(heart => {
     const productCard = heart.closest(".product-card");
     const productId = productCard?.querySelector("h4")?.textContent || '';
-
-    if (favorites.includes(productId)) heart.classList.add('favorited');
 
     heart.addEventListener('click', (e) => {
       e.preventDefault();

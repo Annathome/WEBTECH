@@ -22,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
   const searchWrapper = document.getElementById("searchWrapper");
   const searchIcon = searchWrapper?.querySelector(".bi-search");
   const searchInput = document.getElementById("searchInput");
@@ -48,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
   const cartCount = document.getElementById("cartCount");
   const cart = JSON.parse(localStorage.getItem("cart")) || [];
   if (cartCount) {
@@ -59,7 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const favoriteHearts = document.querySelectorAll(".heart-icon");
   const favCountEl = document.getElementById("favCount");
   const topFavIcon = document.getElementById("favIcon");
-  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  let favorites = [];
+  localStorage.setItem('favorites', JSON.stringify(favorites));
 
   const updateFavoriteCount = () => {
     if (favCountEl) {
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const productCard = heart.closest(".product-card");
     const productId = productCard?.querySelector("h4")?.textContent || '';
 
-    if (favorites.includes(productId)) heart.classList.add('favorited');
+    heart.classList.remove('favorited');
 
     heart.addEventListener('click', (e) => {
       e.preventDefault();

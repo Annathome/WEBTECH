@@ -83,7 +83,6 @@ body {
   pointer-events: auto;
 }
 
-/* === ICON GROUP === */
 .icon-group {
   display: flex;
   align-items: center;
@@ -93,7 +92,9 @@ body {
 .icon-group a i {
   font-size: 1.6rem;
 }
-
+.heart-icon{
+  font-size: 30px;
+}
 .heart-icon.favorited {
   color: red;
 }
@@ -168,10 +169,10 @@ h3 {
 
 .list-group-item {
   cursor: pointer;
-  padding: 10px 15px;
   border-radius: 8px;
-  font-size: 20px;
-  margin-top: 60px;
+  border: transparent;
+  font-size: 30px;
+  margin-top: 40px;
   transition: 0.2s ease;
   background-color: transparent;
 }

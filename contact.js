@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   const facebookLink = document.getElementById("facebook-link");
   const instagramLink = document.getElementById("instagram-link");
 
@@ -51,37 +50,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  
   const hamburger = document.getElementById('hamburger');
   const flyoverMenu = document.getElementById('flyoverMenu');
-  const flyoverClose = document.getElementById('flyoverClose'); // X button
+  const flyoverClose = document.getElementById('flyoverClose');
 
   if (hamburger && flyoverMenu) {
+    const closeMenu = () => {
+      flyoverMenu.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+    };
 
     hamburger.addEventListener('click', () => {
       flyoverMenu.classList.add('open');
-      document.body.classList.add('no-scroll'); // optional: prevent background scroll
+      document.body.classList.add('no-scroll');
     });
 
     flyoverMenu.addEventListener('click', (e) => {
-      if (e.target === flyoverMenu) {
-        flyoverMenu.classList.remove('open');
-        document.body.classList.remove('no-scroll');
-      }
+      if (e.target === flyoverMenu) closeMenu();
     });
 
-    if (flyoverClose) {
-      flyoverClose.addEventListener('click', () => {
-        flyoverMenu.classList.remove('open');
-        document.body.classList.remove('no-scroll');
-      });
-    }
+    flyoverClose?.addEventListener('click', closeMenu);
 
     flyoverMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        flyoverMenu.classList.remove('open');
-        document.body.classList.remove('no-scroll');
-      });
+      link.addEventListener('click', closeMenu);
     });
   }
 
@@ -109,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
   const cartCount = document.getElementById("cartCount");
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
   if (cartCount) {
@@ -119,21 +111,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const favoriteHearts = document.querySelectorAll(".heart-icon");
   const favCountEl = document.getElementById("favCount");
   const topFavIcon = document.getElementById("favIcon");
-  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
-  function updateFavoriteCount() {
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+
+  const updateFavoriteCount = () => {
     if (favCountEl) {
       favCountEl.textContent = favorites.length;
       favCountEl.style.display = favorites.length > 0 ? 'inline-block' : 'none';
     }
     if (topFavIcon) topFavIcon.classList.toggle("animate-fav");
-  }
+  };
 
   favoriteHearts.forEach(heart => {
     const productCard = heart.closest(".product-card");
     const productId = productCard?.querySelector("h4")?.textContent || '';
 
-    if (favorites.includes(productId)) heart.classList.add('favorited');
+
+    heart.classList.remove('favorited');
 
     heart.addEventListener('click', (e) => {
       e.preventDefault();
@@ -161,4 +156,5 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hero) hero.style.opacity = Math.max(1 - scrollPos / 400, 0);
     if (second) second.style.opacity = Math.min(scrollPos / 400, 1);
   });
+
 });

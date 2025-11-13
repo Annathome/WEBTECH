@@ -1,11 +1,9 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const cartItemsContainer = document.getElementById("cartItems");
   const cartTotalEl = document.getElementById("cartTotal");
   const cartCountEl = document.getElementById("cartCount");
   const clearCartBtn = document.getElementById("clearCartBtn");
   const checkoutBtn = document.getElementById("checkoutBtn");
-
 
   function getCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
@@ -16,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCart();
     updateNavBadge();
   }
-
 
   function updateNavBadge() {
     const cart = getCart();
@@ -133,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   renderCart();
-});
+
   const hamburger = document.getElementById('hamburger');
   const flyoverMenu = document.getElementById('flyoverMenu');
   const flyoverClose = document.getElementById('flyoverClose');
@@ -182,17 +179,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const cartCount = document.getElementById("cartCount");
-  const cart = JSON.parse(localStorage.getItem("cart")) || [];
-  if (cartCount) {
-    cartCount.textContent = cart.length;
-    cartCount.style.display = cart.length > 0 ? 'inline-block' : 'none';
-  }
 
   const favoriteHearts = document.querySelectorAll(".heart-icon");
   const favCountEl = document.getElementById("favCount");
   const topFavIcon = document.getElementById("favIcon");
-  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  let favorites = [];
+  localStorage.setItem("favorites", JSON.stringify(favorites));
 
   const updateFavoriteCount = () => {
     if (favCountEl) {
@@ -205,8 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
   favoriteHearts.forEach(heart => {
     const productCard = heart.closest(".product-card");
     const productId = productCard?.querySelector("h4")?.textContent || '';
-
-    if (favorites.includes(productId)) heart.classList.add('favorited');
 
     heart.addEventListener('click', (e) => {
       e.preventDefault();
@@ -226,4 +217,4 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   updateFavoriteCount();
-
+});
