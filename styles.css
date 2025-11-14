@@ -276,6 +276,10 @@ footer a:hover {
     height: 100%;
     width: 100;
   }
+  .tap-to-play{
+    font-size: 15px;
+    font-weight: bold;
+  }
 }
 
 @media (max-width: 320px) {
@@ -297,6 +301,10 @@ footer a:hover {
   .background-video {
     height: 60%;
     width: auto;
+  }
+  .tap-to-play{
+    font-size: 10px;
+    font-weight: bold;
   }
 }
 

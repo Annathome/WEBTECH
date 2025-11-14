@@ -1,28 +1,40 @@
 document.addEventListener("DOMContentLoaded", () => {
 const video = document.getElementById('heroVideo');
+const tapLabel = document.getElementById('tapToPlay');
+const heroSection = document.getElementById('heroSection'); // The video section
 
+function enableSound() {
+    video.muted = false; 
+    video.play().catch(err => console.log("Playback failed:", err));
+    
+    window.removeEventListener('click', enableSound);
+    window.removeEventListener('keydown', enableSound);
+}
 
-    function enableSound() {
-        video.muted = false; 
-        video.play().catch(err => console.log("Playback failed:", err));
-        
-        window.removeEventListener('click', enableSound);
-        window.removeEventListener('keydown', enableSound);
-    }
+window.addEventListener('click', enableSound);
+window.addEventListener('keydown', enableSound);
 
-    window.addEventListener('click', enableSound);
-    window.addEventListener('keydown', enableSound);
-
-  const tapLabel = document.getElementById('tapToPlay');
-
-  tapLabel.addEventListener('click', () => {
+tapLabel.addEventListener('click', () => {
     video.play();            
     tapLabel.classList.add('hidden'); 
-  });
+});
 
-  video.addEventListener('ended', () => {
+video.addEventListener('ended', () => {
     tapLabel.classList.remove('hidden');
-  });
+});
+
+window.addEventListener('scroll', () => {
+    const heroBottom = heroSection.getBoundingClientRect().bottom;
+    const halfway = window.innerHeight / 2;
+
+    if (heroBottom <= halfway && !video.paused) {
+        video.pause();
+    } else if (heroBottom > halfway && video.paused) {
+        video.play().catch(err => console.log("Playback failed:", err));
+    }
+});
+
+
 
   window.addEventListener("scroll", () => {
     const hero = document.getElementById("heroSection");
