@@ -1,32 +1,32 @@
 document.addEventListener("DOMContentLoaded", () => {
   const animatedImages = document.querySelectorAll('.animated-image');
 
-function animateImages() {
-  const scrollPos = window.scrollY;
-  const isMobile = window.innerWidth <= 576; // mobile breakpoint
+  function animateImages() {
+    const scrollPos = window.scrollY;
+    const isMobile = window.innerWidth <= 576;
 
-  animatedImages.forEach(img => {
-    const startPos = -30;
-    let endPos = 100;
+    animatedImages.forEach(img => {
+      const startPos = -30;
+      const endPos = isMobile ? 500 : 1000;
+      const scrollRange = 600;
 
-    if (isMobile) endPos = 35; 
+      let progress = scrollPos / scrollRange;
+      progress = Math.max(0, Math.min(1, progress));
 
-    const scrollRange = 600;
-    let newY = startPos + (scrollPos / scrollRange) * (endPos - startPos);
+      let curve = 1 - 4 * Math.pow(progress - 0.5, 2);
+      curve = Math.max(0, Math.min(1, curve));
 
-    newY = Math.max(startPos, Math.min(endPos, newY));
+      const newY = startPos + curve * (endPos - startPos);
+      img.style.transform = `translate(-50%, ${-newY}%) rotate(-25deg)`;
 
-    img.style.transform = `translate(-50%, ${-newY}%) rotate(-25deg)`; 
+      img.style.opacity = curve;
+    });
 
-    let newOpacity = 1 - Math.abs(newY - 30) / 70;
-    newOpacity = Math.max(0, Math.min(1, newOpacity));
-    img.style.opacity = newOpacity;
-  });
+    requestAnimationFrame(animateImages);
+  }
 
-  requestAnimationFrame(animateImages);
-}
-
-animateImages();
+  animateImages();
+});
 
 
   window.addEventListener("scroll", () => {
@@ -121,4 +121,3 @@ animateImages();
 
   updateFavoriteCount();
 
-});
