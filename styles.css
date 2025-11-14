@@ -80,52 +80,43 @@ body {
   overflow: hidden;
 }
 
+#heroSection {
+  position: relative;
+  width: 100%;
+  height: 100vh; 
+  overflow: hidden;
+}
+
+.tap-to-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: opacity 0.3s;
+  }
+
+.tap-to-play.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
 .background-video {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100%; 
   object-fit: cover;
   z-index: -1;
   pointer-events: none;
 }
 
-.hero-content {
-  height: 100%;
-  width: 100%;
-  text-align: center;
-  position: relative;
-}
-
-.image-container {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.animated-image {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-70%) rotate(-25deg);
-  width: 40vw;
-  max-width: 600px;
-  opacity: 0;
-  animation: rise 6s ease infinite forwards;
-  z-index: 10;
-  transition: all 0.6s ease;
-}
-
-.image1 {
-  animation-delay: 0s;
-}
-
-@keyframes rise {
-  0% { bottom: -30%; opacity: 0; }
-  20%, 30% { bottom: 40%; opacity: 1; }
-  100% { bottom: 100%; opacity: 0; }
-}
 
 #topContent img {
   width: 100%;
@@ -133,6 +124,7 @@ body {
   height: auto;
   object-fit: contain;
   transition: transform 0.3s ease;
+  margin-top: 0;
 }
 
 #topContent img:hover {
@@ -267,16 +259,7 @@ footer a:hover {
   }
 }
 
-@media (max-width: 400px) {
-  .animated-image {
-    width: 250px;
-    max-width: 300px;
-    animation: rise 6s ease infinite forwards;
-    z-index: 10;
-    transition: all 0.6s ease;
-    transform: translateX(-50%) rotate(-25deg);
-  }
-
+@media (max-width: 576px) {
   .desc {
     bottom: 70px;
     width: 65vw;
@@ -288,18 +271,15 @@ footer a:hover {
     padding: 6px;
     margin: 4% auto 0 auto;
   }
+
+  .background-video {
+    height: 100%;
+    width: 100%;
+  }
 }
 
 @media (max-width: 320px) {
-  .animated-image {
-    width: 200px;
-    max-width: 250px;
-    animation: rise 6s ease infinite forwards;
-    z-index: 10;
-    transition: all 0.6s ease;
-    transform: translateX(-40%) rotate(-20deg);
-  }
-
+  
   .header-center nav a {
     font-size: 10px;
     margin: 0 3px;
@@ -313,9 +293,14 @@ footer a:hover {
   .icon-group a i {
     font-size: 1rem;
   }
+
+  .background-video {
+    height: 60%;
+    width: auto;
+  }
 }
 
-@media (min-width: 577px) and (max-width: 1024px) {
+@media (max-width: 1024px) {
   .header { padding: 12px 8%; }
 
   .header-center nav a {
@@ -332,13 +317,9 @@ footer a:hover {
     font-size: 1.4rem;
   }
 
-  .animated-image {
-    width: 45vw;
-    max-width: 500px;
-    animation: rise 6s ease infinite forwards;
-    z-index: 10;
-    transition: all 0.6s ease;
-    transform: translateX(-60%) rotate(-25deg) translateY(50%);
+
+  .background-video {
+    height: 80%; 
   }
 
   .second-section .card-img-top { max-height: 200px; }
@@ -360,15 +341,6 @@ footer a:hover {
 
   .icon-group a i {
     font-size: 1.5rem;
-  }
-
-  .animated-image {
-    width: 38vw;
-    max-width: 550px;
-    animation: rise 6s ease infinite forwards;
-    z-index: 10;
-    transition: all 0.6s ease;
-    transform: translateX(-65%) rotate(-25deg) translateY(50%);
   }
 
   .second-section .card-img-top { max-height: 220px; }

@@ -1,33 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const animatedImages = document.querySelectorAll('.animated-image');
+const video = document.getElementById('heroVideo');
 
-  function animateImages() {
-    const scrollPos = window.scrollY;
-    const isMobile = window.innerWidth <= 576;
 
-    animatedImages.forEach(img => {
-      const startPos = -30;
-      const endPos = isMobile ? 500 : 1000;
-      const scrollRange = 600;
+    function enableSound() {
+        video.muted = false; 
+        video.play().catch(err => console.log("Playback failed:", err));
+        
+        window.removeEventListener('click', enableSound);
+        window.removeEventListener('keydown', enableSound);
+    }
 
-      let progress = scrollPos / scrollRange;
-      progress = Math.max(0, Math.min(1, progress));
+    window.addEventListener('click', enableSound);
+    window.addEventListener('keydown', enableSound);
 
-      let curve = 1 - 4 * Math.pow(progress - 0.5, 2);
-      curve = Math.max(0, Math.min(1, curve));
+  const tapLabel = document.getElementById('tapToPlay');
 
-      const newY = startPos + curve * (endPos - startPos);
-      img.style.transform = `translate(-50%, ${-newY}%) rotate(-25deg)`;
+  tapLabel.addEventListener('click', () => {
+    video.play();            
+    tapLabel.classList.add('hidden'); 
+  });
 
-      img.style.opacity = curve;
-    });
-
-    requestAnimationFrame(animateImages);
-  }
-
-  animateImages();
-});
-
+  video.addEventListener('ended', () => {
+    tapLabel.classList.remove('hidden');
+  });
 
   window.addEventListener("scroll", () => {
     const hero = document.getElementById("heroSection");
@@ -120,4 +115,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   updateFavoriteCount();
+});
 
