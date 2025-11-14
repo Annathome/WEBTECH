@@ -296,7 +296,6 @@ footer a:hover {
     margin-bottom: 20px;
   }
 }
-
 @media (max-width: 576px) {
   .header-center nav.desktop-nav {
     display: none;
@@ -327,8 +326,17 @@ footer a:hover {
     height: 160px;
   }
 
-  footer a {
-    font-size: 0.9rem;
+  footer {
+    text-align: left !important;
+  }
+
+  footer .row {
+    align-items: flex-start !important;
+  }
+
+  footer .col-12,
+  footer .col-md-4 {
+    text-align: left !important;
   }
 }
 
@@ -349,5 +357,20 @@ footer a:hover {
 
   .flyover-menu {
     width: 85%;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1199px) {
+  footer {
+    text-align: left !important;
+  }
+
+  footer .row {
+    align-items: flex-start !important;
+  }
+
+  footer .col-12,
+  footer .col-md-4 {
+    text-align: left !important;
   }
 }

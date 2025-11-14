@@ -236,30 +236,9 @@ footer a:hover {
 }
 
 @media (max-width: 576px) {
+
   .header-center nav.desktop-nav { display: none; }
   .hamburger { display: block; }
-
-  .selcontainer {
-    width: 60px;
-    padding: 6px;
-    margin: 5% auto 0 auto;
-    flex-direction: row;
-    justify-content: space-around;
-  }
-
-  .circle { width: 30px; height: 30px; }
-
-  .desc {
-    width: 60vw;
-    font-size: 0.85rem;
-    bottom: 100px;
-    text-align: center;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 576px) {
   .desc {
     bottom: 70px;
     width: 65vw;
@@ -271,10 +250,12 @@ footer a:hover {
     padding: 6px;
     margin: 4% auto 0 auto;
   }
+  .topContent{
+    margin-top: 10px;
+  }
 
   .background-video {
     height: 100%;
-    width: 100;
   }
   .tap-to-play{
     font-size: 15px;

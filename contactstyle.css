@@ -261,7 +261,20 @@ footer a:hover {
   .contact-card {
     max-width: 850px;
   }
-}
+  .left-col {
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .left-col a {
+    justify-content: flex-start !important;
+  }
+
+  .left-col .d-flex {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}  
 
 
 @media (max-width: 576px) {
@@ -280,5 +293,18 @@ footer a:hover {
   .contact-card {
     width: 95%;
     flex-direction: column;
+  }
+  .left-col {
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  .left-col a {
+    justify-content: center !important;
+  }
+
+  .left-col .d-flex {
+    justify-content: center !important;
+    text-align: center !important;
   }
 }
